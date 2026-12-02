@@ -13,6 +13,12 @@ nothing.
 
 ## [Unreleased]
 
+## [1.1.14] - 2026-12-02
+
+### Removed
+
+- removed the prohibited `unit` build tag from the 28 unit test files, so a plain `go test ./...`, IDE runs and the linter now see all 49 tests (229 with subtests), and fixed the 33 lint findings this made visible in them: parallel subtests, unused parameters, an unnamed helper result, a `require` assertion and an external test package for the version fetchers
+
 ## [1.1.13] - 2026-11-18
 
 ### Changed
