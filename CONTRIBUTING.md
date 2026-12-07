@@ -9,6 +9,9 @@ development practices, refer to the **[Development Guide](https://github.com/rio
 
 - [Go](https://go.dev/dl/) 1.27+
 - [Make](https://www.gnu.org/software/make/)
+- A clone of [rios0rios0/pipelines](https://github.com/rios0rios0/pipelines) at
+  `$HOME/Development/github.com/rios0rios0/pipelines` (or point `SCRIPTS_DIR` at it): the
+  `Makefile` includes every `make` target from there and defines none without it
 - [chlog](https://github.com/luizjhonata/chlog) (`go install github.com/luizjhonata/chlog@latest`)
 
 ## Development Workflow

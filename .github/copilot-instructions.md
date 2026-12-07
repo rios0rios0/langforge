@@ -129,12 +129,12 @@ A plain struct with `Name`, `Current`, `Latest`, and `SourceFile` fields:
 - Parallel execution: `t.Parallel()` at test function and sub-test level.
 - Use the **builder pattern** from `test/builders/` to construct test entities (`DependencyBuilder`, `VersionBuilder`, `LanguageProviderStubBuilder`).
 - Test doubles live in `test/doubles/`.
-- Framework: `github.com/stretchr/testify` (assertions + suites) and `github.com/rios0rios0/testkit`.
+- Framework: `github.com/stretchr/testify` (assertions) and `github.com/rios0rios0/testkit`.
 
 ## Build and Test Commands
 
 ```bash
-make setup             # clone/update the pipelines repository (first time)
+make setup             # clone/update the pipelines repository
 make lint              # run golangci-lint via pipelines
 make test              # run all tests via pipelines
 make sast              # run full SAST suite (CodeQL, Semgrep, Trivy, Hadolint, Gitleaks)
@@ -143,6 +143,8 @@ go test ./...                                                # run all tests dir
 go test -v ./pkg/infrastructure/languages/golang             # run tests for a specific package
 go test -run TestGoVersionReader ./...                       # run a single test by name
 ```
+
+The `make` targets come from a rios0rios0/pipelines checkout at `$(SCRIPTS_DIR)` (default `$HOME/Development/github.com/rios0rios0/pipelines`), which `Makefile` `-include`s; without it no `make` target exists, not even `setup`.
 
 The module path is `github.com/rios0rios0/langforge`.
 

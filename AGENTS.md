@@ -9,7 +9,7 @@ This file provides guidance to AI coding agents (Claude Code, Codex, Cursor, Git
 ## Commands
 
 ```bash
-make setup             # clone/update the pipelines repository (first time)
+make setup             # clone/update the pipelines repository
 make lint              # run golangci-lint via pipelines
 make test              # run all tests via pipelines
 make sast              # run full SAST suite (CodeQL, Semgrep, Trivy, Hadolint, Gitleaks)
@@ -18,6 +18,8 @@ go test ./...                                                # run all tests dir
 go test -v ./pkg/infrastructure/languages/golang             # run tests for a specific package
 go test -run TestGoVersionReader ./...                       # run a single test by name
 ```
+
+The `make` targets are not defined in this repository: `Makefile` only `-include`s them from a rios0rios0/pipelines checkout at `$(SCRIPTS_DIR)` (default `$HOME/Development/github.com/rios0rios0/pipelines`). Without that checkout, `make` has no targets — `make setup` included.
 
 Prefer `make lint` / `make test` / `make sast` for CI-equivalent validation. Direct `go test ./...` is fine for quick local iteration.
 
@@ -62,7 +64,7 @@ The `dart` package covers Flutter too — both declare the same `pubspec.yaml`, 
 - BDD structure with `// given`, `// when`, `// then` comment blocks
 - Parallel execution: `t.Parallel()` at test function and sub-test level
 - Use builders from `test/builders/` and stubs from `test/doubles/`
-- Framework: `github.com/stretchr/testify` (assertions + suites) and `github.com/rios0rios0/testkit`
+- Framework: `github.com/stretchr/testify` (assertions) and `github.com/rios0rios0/testkit`
 
 <!-- chlog:start -->
 ## Changelog (chlog) — MANDATORY
