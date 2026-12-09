@@ -13,6 +13,13 @@ nothing.
 
 ## [Unreleased]
 
+## [1.1.15] - 2026-12-09
+
+### Changed
+
+- refreshed `AGENTS.md`, `.github/copilot-instructions.md` and `CONTRIBUTING.md` to state that every `make` target comes from a rios0rios0/pipelines checkout at `SCRIPTS_DIR`, and dropped the unused testify suites from the documented test framework
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [1.1.14] - 2026-12-02
 
 ### Removed
