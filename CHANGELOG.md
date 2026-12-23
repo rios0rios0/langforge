@@ -13,6 +13,16 @@ nothing.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
+### Added
+
+- added `.github/CODEOWNERS` naming `@rios0rios0` the code owner of every path, so the code-owner review the default branch requires needs the owner's approval
+
+### Changed
+
+- changed the Go module `github.com/rios0rios0/testkit` from `v0.3.10` to `v0.3.11`
+
 ## [1.1.16] - 2026-12-16
 
 ### Changed
