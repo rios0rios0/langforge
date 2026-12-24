@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/Masterminds/semver/v3 v3.5.0
-	github.com/rios0rios0/testkit v0.3.11
+	github.com/rios0rios0/testkit v0.4.0
 	github.com/stretchr/testify v1.12.1
 )
 
