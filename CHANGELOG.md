@@ -13,6 +13,12 @@ nothing.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-30
+
+### Changed
+
+- changed the Go module `github.com/rios0rios0/testkit` from `v0.3.11` to `v0.4.0`
+
 ## [1.2.0] - 2026-12-23
 
 ### Added
