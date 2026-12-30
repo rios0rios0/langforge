@@ -52,10 +52,12 @@ The `dart` package covers Flutter too — both declare the same `pubspec.yaml`, 
 ## Adding a new language provider
 
 1. Create package under `pkg/infrastructure/languages/<name>/`
-2. Implement `Detector`, `VersionReader`, `VersionWriter`, `DependencyReader`, `DependencyUpdater`, and optionally `BuildValidator` and `RuntimeManager` (or a subset for detection-only providers). For the last two, embed `toolchain.NewBuildValidator` / `toolchain.NewRuntimeManager` and supply the language's `toolchain.Commands` and `toolchain.SDK` instead of re-implementing the ports
+2. Implement `Detector`, `VersionReader`, `VersionWriter`, `DependencyReader`, `DependencyUpdater`, and optionally `BuildValidator` and `RuntimeManager`. For the last two, embed `toolchain.NewBuildValidator` / `toolchain.NewRuntimeManager` and supply the language's `toolchain.Commands` and `toolchain.SDK` instead of re-implementing the ports
 3. Create a `NewProvider()` constructor returning a `*repositories.CompositeProvider` wired with those parts
 4. Add a `Language` constant in `pkg/domain/entities/language.go`
 5. Register in `pkg/infrastructure/registry/default_registry.go` — **order matters**: `Detect` returns the first provider that matches, so a provider whose marker file is unambiguous must be registered ahead of one whose marker is weak (this is why `dart` precedes `node`)
+
+A detection-only package (such as `dockerfile` and `pipeline`) implements only a `Detector` and needs its `Language` constant (step 4); it has no `NewProvider()` and is not registered.
 
 ## Testing conventions
 
